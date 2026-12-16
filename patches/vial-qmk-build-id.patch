@@ -1,0 +1,19 @@
+diff --git a/util/build_id.py b/util/build_id.py
+index 77e56b59..10fc29a6 100644
+--- a/util/build_id.py
++++ b/util/build_id.py
+@@ -1,7 +1,14 @@
++import os
+ import random
+ 
+ 
+ def main():
++    # PRED: VIAL_BUILD_ID pins the id so reflashing the same keymap keeps the
++    # layout stored in EEPROM (a changed id makes Vial reset it to defaults).
++    fixed = os.environ.get("VIAL_BUILD_ID")
++    if fixed:
++        print("#define BUILD_ID ((uint32_t)0x{:08X})".format(int(fixed, 0)))
++        return
+     print("#define BUILD_ID ((uint32_t)0x{:08X})".format(random.randrange(0, 2 ** 24 - 1)))
+ 
+ 
